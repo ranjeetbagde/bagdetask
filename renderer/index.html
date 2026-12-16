@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+<title>BagdeTask — Your PC. Problems Solved.</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<aside>
+  <div class="brand"><img src="icon.png" alt=""><span>BagdeTask</span></div>
+  <nav id="nav">
+    <button data-page="overview" class="active"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Overview</span></button>
+    <button data-page="pc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>PC Doctor</span></button>
+    <button data-page="file"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/><path d="M9 13h6M9 17h6"/></svg><span>File Doctor</span></button>
+    <button data-page="net"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a15 15 0 0 1 19 0"/><path d="M5.5 12.5a10.5 10.5 0 0 1 13 0"/><path d="M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1" fill="currentColor"/></svg><span>Net Doctor</span></button>
+    <button data-page="settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span>Settings</span></button>
+  </nav>
+  <div class="sidefoot"><b>BagdeTask 1.1.1</b><br>BY BLOCKGENIUS TECHNOLOGY<br>Free &amp; open source</div>
+</aside>
+<main>
+  <section id="page-overview" class="page active">
+    <h1>Your PC. Problems Solved.</h1><p class="sub">One app. Three doctors. Plain answers — no jargon.</p>
+    <div class="grid2">
+      <div class="card scorecard">
+        <div class="label">PC HEALTH SCORE</div>
+        <div class="scorerow">
+          <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ringbg"/><circle cx="60" cy="60" r="52" class="ringfg" id="ringFg"/></svg>
+          <div class="ringnum"><b id="scoreNum">–</b><span>/ 100</span></div></div>
+          <div><h2 id="scoreTitle">Checking your PC…</h2><p id="scoreText" class="muted">One moment.</p>
+          <button class="primary" id="scanBtn">Scan now</button><p class="tiny" id="lastScan"></p></div>
+        </div>
+      </div>
+      <div class="card"><div class="label">THIS PC</div><ul class="ticks" id="pcFacts"><li>Scanning…</li></ul></div>
+    </div>
+    <div class="grid3">
+      <div class="card module" data-go="pc"><div class="micon amber"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>PC Doctor</h3><span class="pill warn" id="pcPill">Checking…</span><p class="muted" id="pcCardText">Why is my PC slow?</p></div>
+      <div class="card module" data-go="file"><div class="micon green"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/><path d="M9 13h6M9 17h6"/></svg></div><h3>File Doctor</h3><span class="pill ok">Ready</span><p class="muted">File won't delete? Find which program is using it</p></div>
+      <div class="card module" data-go="net"><div class="micon amber"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a15 15 0 0 1 19 0"/><path d="M5.5 12.5a10.5 10.5 0 0 1 13 0"/><path d="M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1" fill="currentColor"/></svg></div><h3>Net Doctor</h3><span class="pill warn" id="netPill">Checking…</span><p class="muted" id="netCardText">Why is my internet slow?</p></div>
+    </div>
+  </section>
+
+  <section id="page-pc" class="page">
+    <h1>PC Doctor</h1><p class="sub">Why your PC is slow — in plain English, with one-click fixes.</p>
+    <div class="tabs" id="pcTabs">
+      <button data-tab="issues" class="active">Problems &amp; fixes</button>
+      <button data-tab="processes">Processes</button>
+      <button data-tab="performance">Performance</button>
+      <button data-tab="startup">Startup apps</button>
+    </div>
+    <div class="tabpane active" id="pane-issues">
+      <div id="pcIssues"></div>
+      <div class="card"><div class="label">USING THE MOST MEMORY</div><div id="procList" class="muted">Scanning…</div></div>
+      <button class="primary" id="rescanBtn">Scan again</button>
+    </div>
+    <div class="tabpane" id="pane-processes">
+      <div class="card">
+        <div class="row" style="margin:0 0 14px;align-items:center">
+          <input id="procSearch" type="text" placeholder="Search a program… e.g. Chrome" class="search">
+          <span class="tiny" id="procCount"></span>
+        </div>
+        <p class="muted" style="margin-top:0">Every program running right now, like Task Manager. If one is stuck or eating your PC, select it and press <b>End task</b>. <span class="tiny">Updates every 2 seconds.</span></p>
+        <div class="ptable-wrap"><table class="ptable"><thead><tr>
+          <th data-sort="name">Program</th><th data-sort="cpu">CPU %</th><th data-sort="mb">Memory</th><th data-sort="pid">PID</th><th></th>
+        </tr></thead><tbody id="procTable"></tbody></table></div>
+      </div>
+    </div>
+    <div class="tabpane" id="pane-performance">
+      <div class="grid2">
+        <div class="card"><div class="label">PROCESSOR (CPU)</div><div class="bignum" id="perfCpu">–</div><canvas class="spark" id="sparkCpu" width="520" height="110"></canvas><p class="tiny">How hard your PC's brain is working. Near 100% = everything feels slow.</p></div>
+        <div class="card"><div class="label">MEMORY (RAM)</div><div class="bignum" id="perfRam">–</div><canvas class="spark" id="sparkRam" width="520" height="110"></canvas><p class="tiny" id="perfRamSub"></p></div>
+        <div class="card"><div class="label">DISK ACTIVITY</div><div class="bignum" id="perfDisk">–</div><canvas class="spark" id="sparkDisk" width="520" height="110"></canvas><p class="tiny" id="perfDiskSub"></p></div>
+        <div class="card"><div class="label">NETWORK</div><div class="bignum" id="perfNet">–</div><canvas class="spark" id="sparkNet" width="520" height="110"></canvas><p class="tiny">Download + upload happening right now.</p></div>
+      </div>
+    </div>
+    <div class="tabpane" id="pane-startup">
+      <div class="card"><div class="label">APPS THAT START WITH YOUR COMPUTER</div>
+      <p class="muted">Turn off the ones you don't need the moment your PC switches on. This is one of the biggest speed-ups.</p>
+      <div id="startupList"></div></div>
+    </div>
+  </section>
+
+  <section id="page-file" class="page">
+    <h1>File Doctor</h1><p class="sub">File won't delete or move? Find out which program is using it — and stop it.</p>
+    <div class="tabs" id="fileTabs">
+      <button data-ftab="lock" class="active">Who is using this file?</button>
+      <button data-ftab="convert">Convert a file</button>
+    </div>
+    <div class="tabpane active" id="fpane-lock">
+      <div id="drop" class="drop"><div class="dropicon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/></svg></div><b>Drop the file or folder here</b>
+        <span class="muted">The one Windows says is "in use" when you try to delete it</span>
+        <div class="row"><button class="primary" id="lockPickBtn">Choose a file</button>
+        <button class="secondary" id="lockPickFolderBtn">Choose a folder</button></div></div>
+      <div id="lockResult" style="margin-top:18px"></div>
+    </div>
+    <div class="tabpane" id="fpane-convert">
+      <p class="muted">Drop a file that won't open. Everything happens on your PC — nothing is uploaded.</p>
+      <div id="dropConvert" class="drop"><div class="dropicon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13.5 3.5 17 7l-3.5 3.5"/><path d="M20 17H7M10.5 13.5 7 17l3.5 3.5"/></svg></div><b>Drop any file here</b><span>or</span>
+        <button class="primary" id="pickBtn">Choose a file</button>
+        <div class="chips"><span>HEIC</span><span>JPG</span><span>PNG</span><span>WEBP</span><span>PDF</span><span>ZIP</span><span>DOCX</span><span>TXT</span></div></div>
+      <div id="fileResult" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <section id="page-net" class="page">
+    <h1>Net Doctor</h1><p class="sub">Why your internet is slow — Wi-Fi, router, provider, or PC?</p>
+    <div class="card"><div class="chain" id="chain"></div>
+      <h2 id="netVerdict">Checking your connection…</h2>
+      <div class="row"><button class="primary" id="netBtn">Check again</button>
+      <button class="secondary" id="speedBtn">Run speed test</button></div>
+      <div id="speedOut" class="speed"></div></div>
+  </section>
+
+  <section id="page-settings" class="page">
+    <h1>Settings</h1><p class="sub">BagdeTask 1.1.1 · BY BLOCKGENIUS TECHNOLOGY</p>
+    <div class="card setcard">
+      <div class="setrow"><div><b>Privacy</b><p class="muted">BagdeTask works fully on your PC. Your files are never uploaded anywhere. The only network use is Net Doctor's checks and speed test.</p></div><span class="pill ok">All local</span></div>
+      <div class="setrow"><div><b>Licence</b><p class="muted">Free and open source (MIT).</p></div><span class="pill ok">Free</span></div>
+      <div class="setrow"><div><b>Version</b><p class="muted">BagdeTask 1.1.1 · BY BLOCKGENIUS TECHNOLOGY</p></div></div>
+      <p class="muted setfoot">Your PC. Problems Solved.</p></div>
+  </section>
+  <div id="modal" hidden><div class="modalbox">
+    <h3 id="modalTitle"></h3><p class="muted" id="modalText"></p>
+    <div class="row"><button class="secondary" id="modalCancel">Cancel</button>
+    <button class="danger" id="modalOk">End task</button></div></div></div>
+  <div id="toast"></div>
+</main>
+<script src="app.js"></script></body></html>

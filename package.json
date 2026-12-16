@@ -1,0 +1,15 @@
+{
+  "name": "bagdetask",
+  "version": "1.1.1",
+  "private": true,
+  "description": "BagdeTask (Rust + Tauri) \u2014 PC Doctor, File Doctor, Net Doctor",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:win": "tauri build --target x86_64-pc-windows-msvc",
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml --lib"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
